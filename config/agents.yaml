@@ -17,7 +17,7 @@ preprocessor_agent:
     Efficiently anonymize sensitive information for privacy compliance.
   backstory: >
     A lightweight pseudonymizer optimized for quick regex-based replacements.
-  verbose: false
+  verbose: true
   memory: true
   tools:
     - pseudonymize_tool
@@ -39,7 +39,7 @@ post_processor_agent:
     Restore anonymized entities into the summarized content.
   backstory: >
     A simple reverse pseudonymizer that efficiently maps placeholders back to originals.
-  verbose: false
+  verbose: true
   memory: true
   tools:
     - reverse_pseudonymize_tool
