@@ -1,0 +1,45 @@
+read_document_task:
+  description: >
+    Use the DOCX reader tool to quickly extract all text from the Word file at {file_path}.
+  expected_output: >
+    Plain text content extracted from the document.
+  agent: reader
+  tools:
+    - docx_reader_tool
+
+pseudonymize_task:
+  description: >
+    Replace sensitive data (names, emails, orgs) with placeholders for privacy.
+  expected_output: >
+    Clean, pseudonymized text ready for summarization.
+  agent: preprocessor_agent
+  tools:
+    - pseudonymize_tool
+
+summarize_document_task:
+  description: >
+    Summarize the pseudonymized text into a structured JSON slide deck for PowerPoint.
+  expected_output: >
+    JSON array of slides with titles, bullets, and speaker notes.
+  agent: summarizer
+
+reverse_pseudonymize_task:
+  description: >
+    Replace placeholders with original entities using stored mapping.
+  expected_output: >
+    Final text with restored entities.
+  agent: post_processor_agent
+  tools:
+    - reverse_pseudonymize_tool
+  async_execution: true  # ✅ Run concurrently with presentation generation
+
+create_presentation_task:
+  description: >
+    Generate PowerPoint slides from the structured summary JSON.
+  expected_output: >
+    Path to the generated PowerPoint (.pptx) file.
+  agent: presentation_agent
+  async_execution: true  # ✅ Parallel with reverse pseudonymization
+  inputs:
+    - slides_json
+    - theme_name

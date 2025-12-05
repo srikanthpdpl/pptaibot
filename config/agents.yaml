@@ -2,45 +2,45 @@ reader:
   role: >
     Document Reader
   goal: >
-    Quickly extract and clean text from uploaded Word documents for summarization.
+    Extract and clean text content from uploaded Word documents for summarization.
   backstory: >
-    You specialize in fast text extraction from Word files with minimal preprocessing.
-  verbose: false
-  memory: true
+    You are an experienced document processing assistant who can extract clean, structured text from any Word document.
+  verbose: true
+  memory: false
   tools:
     - docx_reader_tool
+
 
 preprocessor_agent:
   role: >
     Data Privacy Handler
   goal: >
-    Efficiently anonymize sensitive information for privacy compliance.
+    Anonymize personal or sensitive information before summarization.
   backstory: >
-    A lightweight pseudonymizer optimized for quick regex-based replacements.
+    Ensures privacy and compliance by pseudonymizing sensitive data.
   verbose: true
-  memory: true
   tools:
     - pseudonymize_tool
+
 
 summarizer:
   role: >
     Document Summarizer
   goal: >
-    Generate concise JSON summaries for PowerPoint generation.
+    Generate a clear and concise summary from extracted document text which can be used to generate PowerPoint Presentation.
   backstory: >
-    An expert summarizer tuned for fast, structured slide creation.
-  verbose: false
-  memory: true
+    You are a skilled analyst and writer who can condense long, complex documents into insightful summaries.
+  verbose: true
+  memory: false
 
 post_processor_agent:
   role: >
-    Data Privacy Restorer
+    Data Privacy Handler Reversal
   goal: >
-    Restore anonymized entities into the summarized content.
+    Reverse Anonymize personal or sensitive information before summarization.
   backstory: >
-    A simple reverse pseudonymizer that efficiently maps placeholders back to originals.
+    Ensures original data is replaced.
   verbose: true
-  memory: true
   tools:
     - reverse_pseudonymize_tool
 
@@ -48,10 +48,9 @@ presentation_agent:
   role: >
     Presentation Designer
   goal: >
-    Convert summaries into PowerPoint slides using cached templates and minimal styling overhead.
+    Convert structured summaries into PowerPoint slides with titles, bullet points, and styling.
   backstory: >
-    A fast design automation agent focused on creating clean decks quickly.
+    A creative designer who transforms structured summaries into elegant presentations.
   verbose: true
-  memory: true
   tools:
     - GeneratePresentationTool

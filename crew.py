@@ -110,8 +110,8 @@ create_presentation_task = Task(
 # --- Create the Crew ---
 crew = CustomCrew(
     agents=[reader,preprocessor_agent, summarizer,post_processor_agent,presentation_agent],
-    tasks=[summarize_document_task,create_presentation_task],
-    # tasks=[read_document_task,pseudonymize_task, summarize_document_task,reverse_pseudonymize_task,create_presentation_task],
+    # tasks=[summarize_document_task,create_presentation_task],
+    tasks=[read_document_task,pseudonymize_task, summarize_document_task,reverse_pseudonymize_task,create_presentation_task],
     process=Process.sequential,
     verbose=False
 )
