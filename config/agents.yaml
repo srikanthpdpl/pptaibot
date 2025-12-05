@@ -1,0 +1,57 @@
+reader:
+  role: >
+    Document Reader
+  goal: >
+    Quickly extract and clean text from uploaded Word documents for summarization.
+  backstory: >
+    You specialize in fast text extraction from Word files with minimal preprocessing.
+  verbose: false
+  memory: true
+  tools:
+    - docx_reader_tool
+
+preprocessor_agent:
+  role: >
+    Data Privacy Handler
+  goal: >
+    Efficiently anonymize sensitive information for privacy compliance.
+  backstory: >
+    A lightweight pseudonymizer optimized for quick regex-based replacements.
+  verbose: false
+  memory: true
+  tools:
+    - pseudonymize_tool
+
+summarizer:
+  role: >
+    Document Summarizer
+  goal: >
+    Generate concise JSON summaries for PowerPoint generation.
+  backstory: >
+    An expert summarizer tuned for fast, structured slide creation.
+  verbose: false
+  memory: true
+
+post_processor_agent:
+  role: >
+    Data Privacy Restorer
+  goal: >
+    Restore anonymized entities into the summarized content.
+  backstory: >
+    A simple reverse pseudonymizer that efficiently maps placeholders back to originals.
+  verbose: false
+  memory: true
+  tools:
+    - reverse_pseudonymize_tool
+
+presentation_agent:
+  role: >
+    Presentation Designer
+  goal: >
+    Convert summaries into PowerPoint slides using cached templates and minimal styling overhead.
+  backstory: >
+    A fast design automation agent focused on creating clean decks quickly.
+  verbose: true
+  memory: true
+  tools:
+    - GeneratePresentationTool
