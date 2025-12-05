@@ -107,7 +107,7 @@ async def run_crew(message: str = Form(...), file: UploadFile = File(None)):
             shutil.move(ppt_path, final_path)
 
             # # Step 4️⃣ - Generate downloadable link
-            ppt_link = f"http://localhost:8000/download_ppt?filename={os.path.basename(final_path)}"
+            ppt_link = f"https://pptaibot-production.up.railway.app/download_ppt?filename={os.path.basename(final_path)}"
 
             # # Step 5️⃣ - Send success event
             yield f"data: Presentation ready!\n\n"
